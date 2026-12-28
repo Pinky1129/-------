@@ -53,7 +53,7 @@ export const StepControls: React.FC<StepControlsProps> = ({
   const eventBlocking = craft.triggeredEvent !== null && !craft.eventResolved;
 
   return (
-    <div className="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[min(900px,95vw)] pointer-events-none flex flex-col items-center">
+    <div className="fixed left-1/2 -translate-x-1/2 z-20 w-[min(900px,96vw)] sm:w-[min(900px,95vw)] safe-bottom-dock pointer-events-none flex flex-col items-center">
       {/* Collapse / Expand Toggle */}
       <button
         type="button"
@@ -67,17 +67,17 @@ export const StepControls: React.FC<StepControlsProps> = ({
 
       {!collapsed && (
         <div
-          className={`pointer-events-auto washi-panel-strong w-full rounded-xl ${
-            step === 4 ? 'p-3 sm:p-3.5' : 'p-3.5 sm:p-4'
+          className={`pointer-events-auto washi-panel-strong w-full rounded-xl max-h-[54dvh] sm:max-h-none overflow-y-auto washi-scroll ${
+            step === 4 ? 'p-2.5 sm:p-3.5' : 'p-3 sm:p-4'
           }`}
         >
           {/* Step Progress Strip */}
           <div
-            className={`flex items-center justify-between gap-2 border-b border-[#5C4B34]/12 text-xs ${
-              step === 4 ? 'pb-2 mb-2' : 'pb-2.5 mb-3'
+            className={`flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-b border-[#5C4B34]/12 text-[11px] sm:text-xs ${
+              step === 4 ? 'pb-1.5 mb-2' : 'pb-2 mb-2.5 sm:pb-2.5 sm:mb-3'
             }`}
           >
-            <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto">
+            <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar">
               {STEP_LABELS.map((item) => {
                 const active = item.num === step;
                 const done = item.num < step;
@@ -194,26 +194,36 @@ export const StepControls: React.FC<StepControlsProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
+                <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={onTapSifter}
-                    className="h-11 px-4 rounded-lg bg-[#D4A94A] hover:bg-[#C39638] text-[#231B0E] font-bold text-sm transition-colors cursor-pointer whitespace-nowrap"
+                    className="h-11 px-3 sm:px-4 rounded-lg bg-[#D4A94A] hover:bg-[#C39638] text-[#231B0E] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    {craft.siftProgress >= 100 ? '繼續抖動茶篩' : '輕敲黃銅茶篩'}
+                    <span className="sm:hidden">
+                      {craft.siftProgress >= 100 ? '繼續抖動茶篩' : '輕敲茶篩'}
+                    </span>
+                    <span className="hidden sm:inline">
+                      {craft.siftProgress >= 100 ? '繼續抖動茶篩' : '輕敲黃銅茶篩'}
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={onAdvanceStep}
-                    className={`h-11 px-4 rounded-lg font-bold text-sm transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`h-11 px-3 sm:px-4 rounded-lg font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap ${
                       craft.siftProgress < LOW_SIFT_THRESHOLD
                         ? 'bg-[#B26B18] hover:bg-[#955812] text-[#FAF7F0]'
                         : 'bg-[#3A5A2B] hover:bg-[#2E4921] text-[#FAF7F0]'
                     }`}
                   >
-                    {craft.siftProgress < LOW_SIFT_THRESHOLD
-                      ? '略少粉注水（稀釋）'
-                      : '下一步：80°C 注水'}
+                    <span className="sm:hidden">
+                      {craft.siftProgress < LOW_SIFT_THRESHOLD ? '直接注水' : '下一步：注水'}
+                    </span>
+                    <span className="hidden sm:inline">
+                      {craft.siftProgress < LOW_SIFT_THRESHOLD
+                        ? '略少粉注水（稀釋）'
+                        : '下一步：80°C 注水'}
+                    </span>
                   </button>
                 </div>
               </div>
@@ -272,13 +282,14 @@ export const StepControls: React.FC<StepControlsProps> = ({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center justify-between gap-2 sm:gap-3">
                 <button
                   type="button"
                   onPointerDown={onStartPourWater}
                   onPointerUp={onStopPourWater}
                   onPointerLeave={onStopPourWater}
                   onPointerCancel={onStopPourWater}
+                  onContextMenu={(e) => e.preventDefault()}
                   onKeyDown={(e) => {
                     if (e.key === ' ' || e.key === 'Enter') onStartPourWater();
                   }}
@@ -286,14 +297,17 @@ export const StepControls: React.FC<StepControlsProps> = ({
                     if (e.key === ' ' || e.key === 'Enter') onStopPourWater();
                   }}
                   disabled={eventBlocking || craft.waterLevel >= 98}
-                  className={`flex-1 h-12 rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`flex-1 min-w-0 h-12 px-3 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap touch-none select-none ${
                     isPouringWater
                       ? 'bg-[#2C4720] text-[#FAF7F0]'
                       : 'bg-[#3A5A2B] hover:bg-[#2F4B22] disabled:opacity-40 text-[#FAF7F0]'
                   }`}
                 >
-                  <Droplets className="w-4 h-4" />
-                  <span>
+                  <Droplets className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">
+                    {isPouringWater ? '注水中…' : '長按注水 (80°C)'}
+                  </span>
+                  <span className="hidden sm:inline">
                     {isPouringWater ? '正在注入 80°C 熱水…' : '長按空白處或按鈕注水（80°C 細口壺）'}
                   </span>
                 </button>
@@ -302,7 +316,7 @@ export const StepControls: React.FC<StepControlsProps> = ({
                   type="button"
                   onClick={onAdvanceStep}
                   disabled={craft.waterLevel < 10 || eventBlocking}
-                  className="h-12 px-5 rounded-lg bg-[#24211C] hover:bg-[#3A352D] disabled:opacity-40 text-[#FAF7F0] font-bold text-sm transition-colors cursor-pointer whitespace-nowrap"
+                  className="h-12 px-4 sm:px-5 shrink-0 rounded-lg bg-[#24211C] hover:bg-[#3A352D] disabled:opacity-40 text-[#FAF7F0] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
                 >
                   進入點茶
                 </button>
@@ -394,29 +408,35 @@ export const StepControls: React.FC<StepControlsProps> = ({
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+              <div className="flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={onQuickWhiskStroke}
                   disabled={craft.whiskFinished}
-                  className="flex-1 h-11 rounded-lg bg-[#8C6B4A] hover:bg-[#75573B] disabled:opacity-45 text-[#FAF7F0] font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex-1 min-w-0 h-11 px-3 rounded-lg bg-[#8C6B4A] hover:bg-[#75573B] disabled:opacity-45 text-[#FAF7F0] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap touch-manipulation select-none"
                 >
-                  <Hand className="w-4 h-4" />
-                  <span>點擊空白處或此按鈕點茶（亦可於茶碗滑動）</span>
+                  <Hand className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">點擊／滑動茶碗點茶</span>
+                  <span className="hidden sm:inline">點擊空白處或此按鈕點茶（亦可於茶碗滑動）</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={onAdvanceStep}
-                  className={`h-11 px-5 rounded-lg font-bold text-sm transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`h-11 px-3.5 sm:px-5 shrink-0 rounded-lg font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap ${
                     craft.foamDensity < 45 && !craft.whiskFinished
                       ? 'bg-[#8C5B2B] hover:bg-[#704720] text-[#FAF7F0]'
                       : 'bg-[#3A5A2B] hover:bg-[#2D4721] text-[#FAF7F0]'
                   }`}
                 >
-                  {craft.foamDensity < 45 && !craft.whiskFinished
-                    ? '茶沫不足 → 仍進特調'
-                    : '完成點茶 → 特調'}
+                  <span className="sm:hidden">
+                    {craft.foamDensity < 45 && !craft.whiskFinished ? '直接進特調' : '進入特調'}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {craft.foamDensity < 45 && !craft.whiskFinished
+                      ? '茶沫不足 → 仍進特調'
+                      : '完成點茶 → 特調'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -431,7 +451,7 @@ export const StepControls: React.FC<StepControlsProps> = ({
                   <div className="text-[11px] font-semibold text-[#5C5042] mb-1">
                     點按加入基底液體（6 款）
                   </div>
-                  <div className="flex md:grid md:grid-cols-3 gap-1.5 overflow-x-auto pb-0.5 md:pb-0">
+                  <div className="flex md:grid md:grid-cols-3 gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
                     {BASE_LIQUIDS.map((base) => {
                       const selected = craft.baseId === base.id;
                       return (
@@ -468,7 +488,7 @@ export const StepControls: React.FC<StepControlsProps> = ({
                       已選 {craft.toppings.length}/3
                     </span>
                   </div>
-                  <div className="flex md:grid md:grid-cols-4 gap-1.5 overflow-x-auto pb-0.5 md:pb-0">
+                  <div className="flex md:grid md:grid-cols-4 gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
                     {TOPPINGS.map((top) => {
                       const active = craft.toppings.includes(top.id);
                       return (
@@ -491,13 +511,14 @@ export const StepControls: React.FC<StepControlsProps> = ({
               </div>
 
               {/* Pour Matcha & Complete */}
-              <div className="flex items-center justify-between gap-2.5 pt-0.5">
+              <div className="flex items-center justify-between gap-2 sm:gap-2.5 pt-0.5">
                 <button
                   type="button"
                   onPointerDown={onStartPourMatcha}
                   onPointerUp={onStopPourMatcha}
                   onPointerLeave={onStopPourMatcha}
                   onPointerCancel={onStopPourMatcha}
+                  onContextMenu={(e) => e.preventDefault()}
                   onKeyDown={(e) => {
                     if (e.key === ' ' || e.key === 'Enter') onStartPourMatcha();
                   }}
@@ -505,14 +526,19 @@ export const StepControls: React.FC<StepControlsProps> = ({
                     if (e.key === ' ' || e.key === 'Enter') onStopPourMatcha();
                   }}
                   disabled={craft.pourProgress >= 100}
-                  className={`flex-1 h-11 rounded-lg font-bold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`flex-1 min-w-0 h-11 px-3 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 transition-colors cursor-pointer whitespace-nowrap touch-none select-none ${
                     isPouringMatcha
                       ? 'bg-[#2C4720] text-[#FAF7F0]'
                       : 'bg-[#3A5A2B] hover:bg-[#2E4921] disabled:opacity-45 text-[#FAF7F0]'
                   }`}
                 >
-                  <Sparkles className="w-4 h-4" />
-                  <span>
+                  <Sparkles className="w-4 h-4 shrink-0" />
+                  <span className="sm:hidden">
+                    {craft.pourProgress >= 100
+                      ? '漸層已完成'
+                      : `長按倒抹茶 ${Math.round(craft.pourProgress)}%`}
+                  </span>
+                  <span className="hidden sm:inline">
                     {craft.pourProgress >= 100
                       ? '翡翠漸層已傾倒完成'
                       : `長按傾倒茶碗（漸層 ${Math.round(craft.pourProgress)}%）`}
@@ -522,9 +548,14 @@ export const StepControls: React.FC<StepControlsProps> = ({
                 <button
                   type="button"
                   onClick={onFinishDrink}
-                  className="h-11 px-5 rounded-lg bg-[#C43B2B] hover:bg-[#A83022] text-[#FAF7F0] font-bold text-sm transition-colors cursor-pointer whitespace-nowrap"
+                  className="h-11 px-3.5 sm:px-5 shrink-0 rounded-lg bg-[#C43B2B] hover:bg-[#A83022] text-[#FAF7F0] font-bold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  {craft.pourProgress < 60 ? '提前完成鑑定' : '完成特調鑑定'}
+                  <span className="sm:hidden">
+                    {craft.pourProgress < 60 ? '完成鑑定' : '完成特調'}
+                  </span>
+                  <span className="hidden sm:inline">
+                    {craft.pourProgress < 60 ? '提前完成鑑定' : '完成特調鑑定'}
+                  </span>
                 </button>
               </div>
             </div>

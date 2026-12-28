@@ -24,9 +24,9 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
   onToggleMute,
 }) => {
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-8">
+    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between safe-area-screen sm:p-8">
       {/* Top Bar: Minimal Editorial Title Lockup & Audio/Book Utilities */}
-      <div className="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-4">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-start justify-between gap-2 sm:gap-4">
         <div className="pointer-events-auto washi-panel rounded-xl px-4 py-3 sm:px-6 sm:py-5 max-w-md w-full sm:w-auto">
           <div className="flex items-center gap-3">
             {/* Custom inline SVG Kyoto Vermilion Crest */}
@@ -160,8 +160,9 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
             </button>
           </div>
 
-          <p className="mt-2.5 text-[11px] text-[#6D6252] text-center">
-            篩粉過篩 · 80°C 控溫注水 · W 字點茶 · 切子漸層特調（按 Enter 或空白鍵亦可開始）
+          <p className="mt-2 sm:mt-2.5 text-[11px] text-[#6D6252] text-center">
+            篩粉過篩 · 80°C 控溫注水 · W 字點茶 · 切子漸層特調
+            <span className="hidden sm:inline">（按 Enter 或空白鍵亦可開始）</span>
           </p>
         </div>
       </div>

@@ -791,8 +791,8 @@ export const TeaRoomCanvas: React.FC<TeaRoomCanvasProps> = (props) => {
           rig.glassPourStream.visible = false;
           toppingAnimStartRef.current = {};
           if (isPortrait) {
-            camera.position.set(GLASS_STATION_POS.x, 1.55, 3.35);
-            controls.target.set(GLASS_STATION_POS.x, 0.66, GLASS_STATION_POS.z);
+            camera.position.set(GLASS_STATION_POS.x, 1.58, 3.65);
+            controls.target.set(GLASS_STATION_POS.x, 0.36, GLASS_STATION_POS.z);
           } else {
             // Isolated Kiriko glass frames right-of-center away from left appraisal card
             camera.position.set(GLASS_STATION_POS.x - 0.42, 1.52, 2.95);

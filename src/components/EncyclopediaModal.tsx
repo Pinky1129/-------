@@ -16,14 +16,14 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/45"
+      className="fixed inset-0 z-40 flex items-center justify-center p-3 sm:p-4 bg-black/45"
       role="dialog"
       aria-modal="true"
       aria-label="今日抹茶研究所圖鑑與事件冊"
     >
-      <div className="washi-panel-strong rounded-xl w-full max-w-3xl max-h-[86vh] flex flex-col overflow-hidden">
+      <div className="washi-panel-strong rounded-xl w-full max-w-3xl max-h-[88dvh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="px-5 py-4 border-b border-[#5C4B34]/15 flex items-center justify-between gap-4">
+        <div className="px-4 py-3 sm:px-5 sm:py-4 border-b border-[#5C4B34]/15 flex items-center justify-between gap-3 sm:gap-4">
           <div>
             <h2 className="font-serif-editorial text-xl font-bold text-[#1F241D]">
               茶室手札 · 圖鑑與事件冊
@@ -43,11 +43,11 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({
         </div>
 
         {/* Tab Bar */}
-        <div className="px-5 pt-3 flex items-center gap-2 border-b border-[#5C4B34]/12 pb-3">
+        <div className="px-4 sm:px-5 pt-2.5 sm:pt-3 flex items-center gap-2 border-b border-[#5C4B34]/12 pb-2.5 sm:pb-3 overflow-x-auto no-scrollbar">
           <button
             type="button"
             onClick={() => setTab('drinks')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               tab === 'drinks'
                 ? 'bg-[#3A5A2B] text-[#FAF7F0]'
                 : 'bg-[#F4EFE4] text-[#53493C] hover:bg-[#EAE1CE]'
@@ -58,7 +58,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({
           <button
             type="button"
             onClick={() => setTab('events')}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-3 sm:px-4 py-2 rounded-lg text-[11px] sm:text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
               tab === 'events'
                 ? 'bg-[#C43B2B] text-[#FAF7F0]'
                 : 'bg-[#F4EFE4] text-[#53493C] hover:bg-[#EAE1CE]'
@@ -69,7 +69,7 @@ export const EncyclopediaModal: React.FC<EncyclopediaModalProps> = ({
         </div>
 
         {/* Scrollable Content */}
-        <div className="p-5 overflow-y-auto washi-scroll flex-1">
+        <div className="p-3.5 sm:p-5 overflow-y-auto washi-scroll flex-1">
           {tab === 'drinks' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {ENCYCLOPEDIA_DRINKS.map((drink) => {

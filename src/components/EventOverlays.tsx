@@ -233,7 +233,7 @@ export const EventOverlays: React.FC<EventOverlaysProps> = ({
       )}
 
       {!activeEvent ? null : (
-        <div className="fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-between p-4 sm:p-6">
+        <div className="fixed inset-0 z-30 pointer-events-none flex flex-col items-center justify-between safe-area-screen">
           {/* Event 2 Fullscreen Erasable Mist Canvas */}
           {activeEvent.id === 'steam_fog' && (
             <canvas
@@ -249,7 +249,7 @@ export const EventOverlays: React.FC<EventOverlaysProps> = ({
 
           {/* Top Event Header Card (stays clear of 3D table center; overflow, cat_jump & master_gaze pass pointer events straight to 3D scene) */}
           <div
-            className={`relative z-10 washi-panel-strong rounded-xl p-4 sm:p-5 max-w-md w-full mt-14 sm:mt-16 ${
+            className={`relative z-10 washi-panel-strong rounded-xl p-3.5 sm:p-5 max-w-md w-full mt-16 ${
               activeEvent.id === 'overflow' ||
               activeEvent.id === 'cat_jump' ||
               activeEvent.id === 'master_gaze'
@@ -394,18 +394,18 @@ export const EventOverlays: React.FC<EventOverlaysProps> = ({
                     {Math.round(craft.siftProgress)}%
                   </strong>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={onChooseDilutedRescue}
-                    className="flex-1 h-10 rounded-lg bg-[#3A5A2B] hover:bg-[#2D4721] text-[#FAF7F0] text-xs font-bold cursor-pointer whitespace-nowrap"
+                    className="flex-1 min-w-[120px] h-10 px-2 rounded-lg bg-[#3A5A2B] hover:bg-[#2D4721] text-[#FAF7F0] text-xs font-bold cursor-pointer whitespace-nowrap"
                   >
                     返回補篩茶粉
                   </button>
                   <button
                     type="button"
                     onClick={onChooseAcceptDiluted}
-                    className="flex-1 h-10 rounded-lg bg-[#EFE7D6] hover:bg-[#E4D9C1] border border-[#5C4B34]/25 text-[#3B332A] text-xs font-bold cursor-pointer whitespace-nowrap"
+                    className="flex-1 min-w-[120px] h-10 px-2 rounded-lg bg-[#EFE7D6] hover:bg-[#E4D9C1] border border-[#5C4B34]/25 text-[#3B332A] text-xs font-bold cursor-pointer whitespace-nowrap"
                   >
                     就這樣泡（太稀釋）
                   </button>

@@ -612,7 +612,13 @@ export default function App() {
       {phase === 'playing' && (
         <>
           {/* Top Utility + Master Order Tracker */}
-          <div className="fixed top-3 sm:top-5 inset-x-3 sm:inset-x-6 z-20 pointer-events-none flex flex-col-reverse sm:flex-row items-end sm:items-start justify-between gap-2 sm:gap-3">
+          <div
+            className={`fixed z-20 pointer-events-none safe-top-hud flex gap-2 sm:gap-3 ${
+              mode === 'master' && order
+                ? 'flex-col-reverse sm:flex-row items-end sm:items-start justify-between'
+                : 'flex-row items-start justify-between'
+            }`}
+          >
             {mode === 'master' && order ? (
               <OrderTracker
                 order={order}
@@ -622,8 +628,9 @@ export default function App() {
                 combo={saveData.currentCombo}
               />
             ) : (
-              <div className="pointer-events-auto washi-panel rounded-lg px-3.5 py-2 text-xs text-[#3C342A] font-medium self-start">
-                🌿 靜心特調 · {step === 1 && '步驟一：茶粉過篩'}
+              <div className="pointer-events-auto washi-panel rounded-lg px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs text-[#3C342A] font-medium min-w-0 truncate">
+                🌿 <span className="hidden sm:inline">靜心特調 · </span>
+                {step === 1 && '步驟一：茶粉過篩'}
                 {step === 2 && '步驟二：80°C 控溫注水'}
                 {step === 3 && '步驟三：W 字手腕點茶'}
                 {step === 4 && '步驟四：切子杯漸層特調'}

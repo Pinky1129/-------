@@ -154,17 +154,17 @@ export const ResultView: React.FC<ResultViewProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-4 sm:p-6">
+    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between safe-area-screen">
       {/* Top Lighting Mood Switcher & Pure Inspection Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="pointer-events-auto washi-panel rounded-lg p-1 flex items-center gap-1">
-          <Sun className="w-4 h-4 text-[#8C6B4A] ml-2 mr-1 shrink-0" />
+        <div className="pointer-events-auto washi-panel rounded-lg p-1 flex items-center gap-1 max-w-full overflow-x-auto no-scrollbar">
+          <Sun className="w-4 h-4 text-[#8C6B4A] ml-1.5 mr-0.5 sm:ml-2 sm:mr-1 shrink-0" />
           {LIGHTING_PRESETS.map((preset) => (
             <button
               key={preset.id}
               type="button"
               onClick={() => onChangeLighting(preset.id)}
-              className={`px-2.5 py-1.5 rounded text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-2 sm:px-2.5 py-1.5 rounded text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 lightingMood === preset.id
                   ? 'bg-[#3A5A2B] text-[#FAF7F0]'
                   : 'text-[#4A4136] hover:bg-[#EFE9DA]'
@@ -204,7 +204,7 @@ export const ResultView: React.FC<ResultViewProps> = ({
 
       {/* Magazine Appraisal Card */}
       {!pureInspect && (
-        <div className="pointer-events-auto washi-panel-strong rounded-xl p-4 sm:p-5 max-w-xl w-full self-center sm:self-start max-h-[68vh] overflow-y-auto washi-scroll">
+        <div className="pointer-events-auto washi-panel-strong rounded-xl p-3.5 sm:p-5 max-w-xl w-full self-center sm:self-start max-h-[56dvh] sm:max-h-[68vh] overflow-y-auto washi-scroll">
           {/* Header + Vermilion Stamp */}
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
